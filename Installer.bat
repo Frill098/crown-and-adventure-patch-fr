@@ -23,13 +23,19 @@ if defined JEU goto :installer
 call :verifier "%~dp0.."
 if defined JEU goto :installer
 
-rem 2) Recherche dans les bibliotheques Steam
-for /f "tokens=2,*" %%a in ('reg query "HKCU\Software\Valve\Steam" /v SteamPath 2^>nul ^| find "SteamPath"') do set "STEAM=%%b"
+rem 2) Version installee avec un programme d'installation (cle de desinstallation)
+for %%k in ("HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Crown and Adventure_is1" "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Crown and Adventure_is1" "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Crown and Adventure_is1") do (
+    if not defined JEU for /f "tokens=2,*" %%a in ('reg query %%k /v InstallLocation 2^>nul ^| "%SystemRoot%\System32\find.exe" "InstallLocation"') do call :verifier "%%b."
+)
+if defined JEU goto :confirmer
+
+rem 3) Recherche dans les bibliotheques Steam
+for /f "tokens=2,*" %%a in ('reg query "HKCU\Software\Valve\Steam" /v SteamPath 2^>nul ^| "%SystemRoot%\System32\find.exe" "SteamPath"') do set "STEAM=%%b"
 if defined STEAM (
     set "STEAM=!STEAM:/=\!"
     call :verifier "!STEAM!\steamapps\common\Crown and Adventure"
     if not defined JEU if exist "!STEAM!\steamapps\libraryfolders.vdf" (
-        for /f "tokens=1,*" %%a in ('find /i "path" ^< "!STEAM!\steamapps\libraryfolders.vdf"') do (
+        for /f "tokens=1,*" %%a in ('"%SystemRoot%\System32\find.exe" /i "path" ^< "!STEAM!\steamapps\libraryfolders.vdf"') do (
             if not defined JEU (
                 set "LIB=%%~b"
                 set "LIB=!LIB:\\=\!"
@@ -40,7 +46,16 @@ if defined STEAM (
 )
 if defined JEU goto :confirmer
 
-rem 3) Demande manuelle
+rem 4) Emplacements courants
+for %%l in (C D E F G H) do (
+    if not defined JEU call :verifier "%%l:\Games\Crown and Adventure"
+    if not defined JEU call :verifier "%%l:\Jeux\Crown and Adventure"
+    if not defined JEU call :verifier "%%l:\Program Files\Crown and Adventure"
+    if not defined JEU call :verifier "%%l:\Program Files (x86)\Crown and Adventure"
+)
+if defined JEU goto :confirmer
+
+rem 5) Demande manuelle
 :demander
 echo Dossier du jeu introuvable automatiquement.
 echo Faites glisser le dossier "Crown and Adventure" dans cette fenetre
@@ -55,6 +70,8 @@ call :verifier "!SAISIE!"
 if defined JEU goto :installer
 echo.
 echo [ERREUR] Ce dossier ne contient pas le jeu (pak_list.txt absent).
+echo Indiquez le dossier ou le jeu est INSTALLE, pas celui du patch.
+echo Exemple : D:\Games\Crown and Adventure
 echo.
 goto :demander
 
