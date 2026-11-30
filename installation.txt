@@ -1,0 +1,95 @@
+==========================================================
+  CROWN AND ADVENTURE - PATCH FR : GUIDE D'INSTALLATION
+==========================================================
+
+AVANT DE COMMENCER
+------------------
+  - Le jeu doit être installé et avoir été lancé au moins une fois.
+  - Fermez le jeu avant d'installer ou de désinstaller le patch.
+  - Décompressez TOUTE l'archive (clic droit > Extraire tout...).
+    Ne lancez pas Installer.bat depuis l'intérieur du fichier .zip.
+
+
+MÉTHODE 1 : INSTALLATION AUTOMATIQUE (recommandée)
+--------------------------------------------------
+1. Double-cliquez sur Installer.bat.
+
+   Si Windows affiche « Windows a protégé votre ordinateur », cliquez
+   sur « Informations complémentaires » puis « Exécuter quand même ».
+
+2. Le script cherche le jeu tout seul (bibliothèques Steam, ou dossier
+   dans lequel vous avez décompressé le patch).
+     - S'il le trouve, il affiche le chemin : tapez O puis Entrée.
+     - Sinon, il vous demande le dossier du jeu : faites glisser le
+       dossier « Crown and Adventure » dans la fenêtre noire, puis
+       appuyez sur Entrée.
+
+3. Le message « Patch FR installe avec succes. » s'affiche.
+   Appuyez sur une touche pour fermer la fenêtre.
+
+4. Lancez le jeu. Dans les options, réglez la langue sur « English ».
+   Les textes s'affichent alors en français.
+
+
+MÉTHODE 2 : INSTALLATION MANUELLE
+---------------------------------
+1. Ouvrez le dossier d'installation du jeu, celui qui contient les
+   fichiers pak_list.txt, data0.pak, data1.pak, etc.
+
+   Où le trouver ?
+     - Steam : clic droit sur le jeu dans la bibliothèque > Gérer >
+       Parcourir les fichiers locaux.
+     - Autre version : dossier choisi lors de l'installation, par
+       exemple C:\Games\Crown and Adventure.
+
+2. Copiez le fichier mod.pak de l'archive dans ce dossier.
+   Si un fichier mod.pak existe déjà (autre mod), renommez-le d'abord
+   en mod.pak.ancien pour pouvoir le récupérer.
+
+3. Ouvrez pak_list.txt avec le Bloc-notes et vérifiez que la PREMIÈRE
+   ligne est exactement :
+       mod.pak
+   C'est normalement déjà le cas. Sinon, ajoutez-la en haut et
+   enregistrez.
+
+4. Lancez le jeu et réglez la langue sur « English ».
+
+
+MISE À JOUR DU PATCH
+--------------------
+Pour installer une nouvelle version du patch, refaites simplement
+l'installation : le nouveau mod.pak remplace l'ancien.
+
+
+DÉSINSTALLATION
+---------------
+  - Automatique : double-cliquez sur Desinstaller.bat et indiquez le
+    dossier du jeu. Un éventuel ancien mod.pak est restauré.
+  - Manuelle : supprimez le fichier mod.pak du dossier du jeu.
+
+Steam : « Vérifier l'intégrité des fichiers du jeu » ne supprime pas
+forcément mod.pak ; supprimez-le à la main si besoin.
+
+
+DÉPANNAGE
+---------
+Le jeu est toujours en anglais
+  -> Vérifiez que mod.pak est bien dans le MÊME dossier que
+     pak_list.txt et data0.pak (pas dans un sous-dossier).
+  -> Vérifiez que mod.pak est la première ligne de pak_list.txt.
+
+Le jeu est en chinois
+  -> Réglez la langue sur « English » dans les options du jeu.
+
+« Copie impossible » lors de l'installation
+  -> Le jeu est sans doute dans C:\Program Files. Faites un clic droit
+     sur Installer.bat > « Exécuter en tant qu'administrateur ».
+  -> Vérifiez que le jeu est bien fermé.
+
+Le jeu plante au démarrage
+  -> Le jeu a probablement été mis à jour et le patch n'est plus
+     compatible. Désinstallez-le (supprimez mod.pak) et attendez une
+     version à jour du patch.
+
+Les accents s'affichent mal dans la fenêtre de l'installateur
+  -> Sans conséquence : seule la fenêtre noire est concernée, pas le jeu.
