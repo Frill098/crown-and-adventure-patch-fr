@@ -1,0 +1,9 @@
+title: Crown and Adventure en français — Patch de traduction FR
+description: Patch FR gratuit pour Crown and Adventure (Steam, PC) — traduction française des dialogues, quêtes, objets et de l'interface. Téléchargement et installation automatique.
+lang: fr
+theme: jekyll-theme-cayman
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+exclude:
+  - "*.bat"
